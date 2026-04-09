@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etecé Studio | Branding &amp; Comunicación Visual</title>
+  <meta name="description" content="Estudio de branding y comunicación visual. Diseñamos identidades con criterio, precisión y visión editorial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Transición final: expansión roja + apertura de paneles -->
+  <div id="brandTransition" class="brand-transition" aria-hidden="true">
+    <div class="brand-fill-surface" id="brandFillSurface"></div>
+    <div class="brand-panels" id="brandPanels">
+      <div class="brand-panel brand-panel-left"></div>
+      <div class="brand-panel brand-panel-right"></div>
+    </div>
+  </div>
+
+  <div id="preloader" aria-hidden="true">
+    <div class="grid-paper"></div>
+    <div class="preloader-stage">
+      <!-- Imagotipo: trazos alineados a Símbolo — lápiz → símbolo sólido → expansión/reveal -->
+      <svg
+        class="brand-mark-svg"
+        viewBox="0 0 2000 2000"
+        width="2000"
+        height="2000"
+        role="img"
+        aria-label="Etecé Studio imagotipo"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <g class="construction-guides" fill="none" stroke="#d4d4de" stroke-width="1.2" stroke-opacity="0.85">
+          <line x1="200" y1="200" x2="1800" y2="200"></line>
+          <line x1="200" y1="1000" x2="1800" y2="1000"></line>
+          <line x1="200" y1="1800" x2="1800" y2="1800"></line>
+          <line x1="520" y1="400" x2="520" y2="1600"></line>
+          <line x1="1000" y1="400" x2="1000" y2="1600"></line>
+          <line x1="1480" y1="400" x2="1480" y2="1600"></line>
+        </g>
+        <g class="stroke-layer" fill="none" stroke="#6a6a78" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            fill="none"
+            class="draw-path"
+            data-name="bracket-left"
+            d="M240.019,440l240.019,0l0,200l-280.037,0l0,720l280.037,0l0,200l-240.019,0c-13.634,0 -27.003,-1.139 -40.019,-3.327c-100.439,-16.885 -179.795,-96.239 -196.675,-196.673c-2.187,-13.01 -3.325,-26.373 -3.325,-40l0,-640c0,-13.627 1.138,-26.99 3.325,-40c16.88,-100.434 96.236,-179.788 196.675,-196.673c13.015,-2.188 26.385,-3.327 40.019,-3.327Z"
+          ></path>
+          <path
+            fill="none"
+            class="draw-path"
+            data-name="bracket-right"
+            d="M1800,640l-280.037,-0l0,-200l240.019,0c13.634,0 27.003,1.139 40.019,3.327c100.439,16.885 179.795,96.239 196.675,196.673c2.187,13.01 3.325,26.373 3.325,40l0,670.466c-0.406,3.198 -0.875,6.376 -1.406,9.534c-16.987,101.072 -97.248,180.796 -198.594,196.987c-12.409,1.983 -25.135,3.013 -38.099,3.013l-240.019,0l0,-200l278.118,0l0,-720Z"
+          ></path>
+          <circle class="draw-path draw-path--dot" fill="none" data-name="dot-left" cx="520" cy="1000" r="200"></circle>
+          <circle class="draw-path draw-path--dot" fill="none" data-name="dot-center" cx="1000" cy="1000" r="200"></circle>
+          <circle class="draw-path draw-path--dot" fill="none" data-name="dot-right" cx="1480" cy="1000" r="200"></circle>
+        </g>
+        <g class="fill-layer" fill-rule="evenodd" clip-rule="evenodd" style="opacity: 0">
+          <path
+            fill="#ec0000"
+            d="M240.019,440l240.019,0l0,200l-280.037,0l0,720l280.037,0l0,200l-240.019,0c-13.634,0 -27.003,-1.139 -40.019,-3.327c-100.439,-16.885 -179.795,-96.239 -196.675,-196.673c-2.187,-13.01 -3.325,-26.373 -3.325,-40l0,-640c0,-13.627 1.138,-26.99 3.325,-40c16.88,-100.434 96.236,-179.788 196.675,-196.673c13.015,-2.188 26.385,-3.327 40.019,-3.327Z"
+          ></path>
+          <path
+            fill="#ec0000"
+            d="M1800,640l-280.037,-0l0,-200l240.019,0c13.634,0 27.003,1.139 40.019,3.327c100.439,16.885 179.795,96.239 196.675,196.673c2.187,13.01 3.325,26.373 3.325,40l0,670.466c-0.406,3.198 -0.875,6.376 -1.406,9.534c-16.987,101.072 -97.248,180.796 -198.594,196.987c-12.409,1.983 -25.135,3.013 -38.099,3.013l-240.019,0l0,-200l278.118,0l0,-720Z"
+          ></path>
+          <circle cx="1000" cy="1000" r="200" fill="#ec0000"></circle>
+          <circle cx="1480" cy="1000" r="200" fill="#ec0000"></circle>
+          <circle cx="520" cy="1000" r="200" fill="#ec0000"></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <header class="floating-nav floating-nav--intro" id="siteNav" aria-hidden="true">
+    <a href="#inicio" class="brand-lockup" aria-label="Etecé Studio - Inicio">
+      <span class="nav-logo-full-wrap">
+        <img
+          src="assets/Principal_EtecéStudio_Rojo.svg"
+          alt="Etecé Studio"
+          class="nav-logo-full"
+        >
+      </span>
+      <span class="nav-logo-symbol-wrap">
+        <span class="nav-brand-slot" id="navBrandSlot">
+          <img
+            src="assets/Símbolo_EtecéStudio_Rojo.svg"
+            alt=""
+            class="nav-logo-symbol"
+            aria-hidden="true"
+          >
+        </span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Abrir navegación">
+      <span class="menu-toggle-label">Navegar</span>
+      <span class="menu-toggle-dot" aria-hidden="true"></span>
+    </button>
+
+    <nav class="menu" id="siteMenu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#enfoque">Enfoque</a>
+      <a href="#contacto">Contacto</a>
+      <span class="menu-intent-dot" id="navIntentDot" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main class="narrative-flow">
+    <div class="story-block hero" id="inicio" data-reveal>
+      <div class="hero-brand-mark">
+        <img
+          src="assets/Principal_EtecéStudio_Rojo.svg"
+          alt="Etecé Studio"
+          width="520"
+          height="120"
+          class="hero-logo-img"
+        >
+      </div>
+      <p class="eyebrow">Branding &amp; Visual Communication</p>
+      <h1>Diseñamos marcas con criterio, lenguaje visual y dirección precisa.</h1>
+      <p class="lead">Una experiencia de marca no empieza en un logo: empieza en la forma de pensar.</p>
+    </div>
+
+    <div class="story-block statement" data-reveal>
+      <p class="editorial-quote">No hacemos piezas aisladas. Diseñamos sistemas visuales capaces de sostener una voz propia.</p>
+      <div class="visual-composition">
+        <figure class="comp comp-a"><span>Tipo</span></figure>
+        <figure class="comp comp-b"><span>Marca</span></figure>
+        <figure class="comp comp-c"><span>Sistema</span></figure>
+      </div>
+    </div>
+
+    <div class="story-block nosotros" id="nosotros" data-reveal>
+      <p class="kicker">Nosotros</p>
+      <div class="split-editorial">
+        <h2>La estrategia visual no es decoración. Es posicionamiento.</h2>
+        <p>Trabajamos desde la idea hacia la forma, y desde la forma hacia la percepción. Cada decisión tiene intención: tipografía, ritmo, color, proporción y tono.</p>
+      </div>
+    </div>
+
+    <div class="story-block capabilities" data-reveal>
+      <article class="capability-panel" data-reveal>
+        <h3>Branding</h3>
+        <p>Arquitectura de marca para construir significado y diferenciación real.</p>
+      </article>
+      <article class="capability-panel" data-reveal>
+        <h3>Identidad visual</h3>
+        <p>Sistemas visuales consistentes, flexibles y pensados para escalar.</p>
+      </article>
+      <article class="capability-panel" data-reveal>
+        <h3>Dirección creativa</h3>
+        <p>Curaduría de lenguaje visual para mantener una narrativa clara y potente.</p>
+      </article>
+      <article class="capability-panel" data-reveal>
+        <h3>Diseño digital</h3>
+        <p>Experiencias editoriales y de producto con estética y desempeño.</p>
+      </article>
+    </div>
+
+    <div class="story-block visual-world" data-reveal>
+      <p class="kicker">Visual World</p>
+      <div class="mood-grid">
+        <figure class="mood mood-1"></figure>
+        <figure class="mood mood-2"></figure>
+        <figure class="mood mood-3"></figure>
+        <figure class="mood mood-4"></figure>
+      </div>
+    </div>
+
+    <div class="story-block enfoque" id="enfoque" data-reveal>
+      <p class="kicker">Enfoque</p>
+      <ol>
+        <li><strong>Escucha.</strong> Diagnóstico de marca y contexto competitivo.</li>
+        <li><strong>Sistema.</strong> Definición conceptual y dirección visual.</li>
+        <li><strong>Forma.</strong> Desarrollo de identidad y aplicaciones clave.</li>
+        <li><strong>Consistencia.</strong> Implementación con criterio y continuidad.</li>
+      </ol>
+    </div>
+
+    <div class="story-block contacto" id="contacto" data-reveal>
+      <h2>Si tu marca necesita una narrativa visual más precisa, conversemos.</h2>
+      <form class="contact-form">
+        <label>
+          Nombre
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="tu@email.com" required>
+        </label>
+        <label>
+          Proyecto
+          <input type="text" name="proyecto" placeholder="Tipo de proyecto">
+        </label>
+        <label>
+          Mensaje
+          <textarea name="mensaje" rows="4" placeholder="Cuéntanos brevemente tu objetivo"></textarea>
+        </label>
+        <button type="submit">Enviar consulta</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Etecé Studio</p>
+    <p>Branding y comunicación visual</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

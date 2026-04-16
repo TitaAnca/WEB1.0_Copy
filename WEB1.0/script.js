@@ -3,36 +3,32 @@
  * Ajusta TIMING (ms) para el ritmo total (~2.5–4s).
  */
 
+const PRELOADER_TIME_MULTIPLIER = 0.75;
+const scalePreloaderTime = (ms) => Math.round(ms * PRELOADER_TIME_MULTIPLIER);
+
 const TIMING = {
-  guidesFadeIn: 220,
-  bracketStart: 340,
-  rightBracketLeadIn: 360,
-  pauseAfterBrackets: 140,
-  circleStartPause: 90,
-  postCenterPause: 80,
-  postDotsSilence: 220,
-  hold: 480,
-  morph: 780,
-  expansionHold: 260,
-  expansion: 1360,
-  redHold: 12,
-  opening: 980,
-  openingSkew: 32,
-  landingRevealLag: 140,
+  bracketStart: scalePreloaderTime(340),
+  rightBracketLeadIn: scalePreloaderTime(360),
+  pauseAfterBrackets: scalePreloaderTime(140),
+  circleStartPause: scalePreloaderTime(90),
+  postCenterPause: scalePreloaderTime(80),
+  postDotsSilence: scalePreloaderTime(220),
+  hold: scalePreloaderTime(480),
+  morph: scalePreloaderTime(780),
+  expansionHold: scalePreloaderTime(260),
+  expansion: scalePreloaderTime(1360),
+  whiteHold: scalePreloaderTime(180),
+  whiteSettle: scalePreloaderTime(520),
 };
 
 const EASE_DRAW_BRACKET = "cubic-bezier(0.44, 0.04, 0.18, 1)";
 const EASE_DRAW_DOT = "cubic-bezier(0.3, 0.06, 0.2, 1)";
 const EASE_MORPH = "cubic-bezier(0.24, 0.76, 0.2, 1)";
-const EASE_GUIDES = "cubic-bezier(0.32, 0, 0.18, 1)";
 const EASE_EXPANSION = "cubic-bezier(0.46, 0.02, 0.18, 1)";
-const EASE_OPENING = "cubic-bezier(0.54, 0.02, 0.18, 1)";
 const NAV_SCROLL_THRESHOLD = 28;
 
 const body = document.body;
 const preloader = document.getElementById("preloader");
-const gridPaper = document.querySelector(".grid-paper");
-const guides = document.querySelector(".construction-guides");
 const strokeLayer = document.querySelector(".stroke-layer");
 const fillLayer = document.querySelector(".fill-layer");
 const drawPaths = document.querySelectorAll(".stroke-layer .draw-path");
@@ -50,6 +46,10 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function nextFrame() {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
 function prepareStrokeDash() {
   drawPaths.forEach((el) => {
     const len = el.getTotalLength();
@@ -59,7 +59,7 @@ function prepareStrokeDash() {
 }
 
 /** Delicate pencil: thin stroke, light micro-pressure along path (SVG stroke-width units). */
-const PENCIL_W = { start: 12, mid: 11.4, end: 12 };
+const PENCIL_W = { start: 14, mid: 13.3, end: 14 };
 
 function animateStrokeDraw(el, { duration, easing, delay = 0 }) {
   const len = el.getTotalLength();
@@ -84,15 +84,6 @@ function animateStrokeDraw(el, { duration, easing, delay = 0 }) {
 }
 
 async function runDrawSequence() {
-  await wait(TIMING.guidesFadeIn);
-  if (guides) {
-    guides.classList.add("is-visible");
-    guides.animate(
-      [{ opacity: 0.12 }, { opacity: 0.34 }, { opacity: 0.26 }],
-      { duration: 900, easing: EASE_GUIDES, fill: "forwards" }
-    );
-  }
-
   const stage = document.querySelector(".preloader-stage");
   if (stage) {
     stage.animate(
@@ -101,7 +92,7 @@ async function runDrawSequence() {
         { transform: "translateY(0) scale(1)" },
         { transform: "translateY(-1px) scale(1)" },
       ],
-      { duration: 1400, easing: "cubic-bezier(0.33, 0, 0.22, 1)", fill: "forwards" }
+      { duration: scalePreloaderTime(1400), easing: "cubic-bezier(0.33, 0, 0.22, 1)", fill: "forwards" }
     );
   }
 
@@ -112,20 +103,20 @@ async function runDrawSequence() {
   const dotRight = document.querySelector('[data-name="dot-right"]');
 
   // Brackets: slower and weighted, with slight offset for human cadence.
-  await wait(TIMING.bracketStart - TIMING.guidesFadeIn);
+  await wait(TIMING.bracketStart);
   const leftPromise = left
     ? animateStrokeDraw(left, {
-        duration: 1102,
+        duration: scalePreloaderTime(1102),
         easing: EASE_DRAW_BRACKET,
-        delay: 22,
+        delay: scalePreloaderTime(22),
       })
     : Promise.resolve();
   await wait(TIMING.rightBracketLeadIn);
   const rightPromise = right
     ? animateStrokeDraw(right, {
-        duration: 910,
+        duration: scalePreloaderTime(910),
         easing: EASE_DRAW_BRACKET,
-        delay: 12,
+        delay: scalePreloaderTime(12),
       })
     : Promise.resolve();
   await Promise.all([leftPromise, rightPromise]);
@@ -139,26 +130,26 @@ async function runDrawSequence() {
   // Dots: faster and slightly irregular, never perfectly synchronized.
   if (dotCenter) {
     await animateStrokeDraw(dotCenter, {
-      duration: 396,
+      duration: scalePreloaderTime(396),
       easing: EASE_DRAW_DOT,
-      delay: 10,
+      delay: scalePreloaderTime(10),
     });
   }
   await wait(TIMING.postCenterPause);
 
   const leftDotPromise = dotLeft
     ? animateStrokeDraw(dotLeft, {
-        duration: 342,
+        duration: scalePreloaderTime(342),
         easing: EASE_DRAW_DOT,
-        delay: 14,
+        delay: scalePreloaderTime(14),
       })
     : Promise.resolve();
-  await wait(56);
+  await wait(scalePreloaderTime(56));
   const rightDotPromise = dotRight
     ? animateStrokeDraw(dotRight, {
-        duration: 378,
+        duration: scalePreloaderTime(378),
         easing: EASE_DRAW_DOT,
-        delay: 4,
+        delay: scalePreloaderTime(4),
       })
     : Promise.resolve();
   await Promise.all([leftDotPromise, rightDotPromise]);
@@ -192,15 +183,6 @@ function whenAnimDone(anim) {
 }
 
 async function runMorph() {
-  if (guides) {
-    guides.classList.remove("is-visible");
-    guides.animate(
-      [{ opacity: 0.4 }, { opacity: 0 }],
-      { duration: 440, fill: "forwards", easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
-    );
-  }
-  if (gridPaper) gridPaper.classList.add("is-soft");
-
   const blendPulse = document.querySelector(".preloader-stage");
   if (blendPulse) {
     blendPulse.animate(
@@ -210,7 +192,7 @@ async function runMorph() {
         { transform: "scale(1.002)" },
         { transform: "scale(1)" },
       ],
-      { duration: TIMING.morph + 200, easing: "cubic-bezier(0.28, 0, 0.22, 1)", fill: "none" }
+      { duration: TIMING.morph + scalePreloaderTime(200), easing: "cubic-bezier(0.28, 0, 0.22, 1)", fill: "none" }
     );
   }
 
@@ -224,7 +206,7 @@ async function runMorph() {
         { opacity: 0, offset: 1 },
       ],
       {
-        duration: TIMING.morph + 120,
+        duration: TIMING.morph + scalePreloaderTime(120),
         easing: EASE_MORPH,
         fill: "forwards",
       }
@@ -239,7 +221,7 @@ async function runMorph() {
       ],
       {
         duration: TIMING.morph,
-        delay: 80,
+        delay: scalePreloaderTime(80),
         easing: EASE_MORPH,
         fill: "forwards",
       }
@@ -249,58 +231,59 @@ async function runMorph() {
 
 /**
  * Expansion + reveal:
- * 1) symbol presence
- * 2) clean red surface fills screen
- * 3) red surface opens in two horizontal panels
+ * 1) symbol remains on red field
+ * 2) white surface expands from the symbol center
+ * 3) white settles softly before revealing page background
  */
 async function runExpansionReveal() {
-  if (!brandTransition || !brandFillSurface || !brandPanels || !brandPanelLeft || !brandPanelRight) return;
+  if (!brandTransition || !brandFillSurface) return;
 
   brandTransition.classList.add("is-active");
   brandFillSurface.style.opacity = "0";
   brandFillSurface.style.clipPath = "circle(0% at 50% 50%)";
-  brandPanels.style.opacity = "0";
-  brandPanelLeft.style.transform = "translateX(0)";
-  brandPanelRight.style.transform = "translateX(0)";
-
-  if (gridPaper) {
-    gridPaper.animate([{ opacity: 0.22 }, { opacity: 0 }], {
-      duration: TIMING.expansion,
-      easing: EASE_EXPANSION,
-      fill: "forwards",
-    });
-  }
+  if (brandPanels) brandPanels.style.opacity = "0";
+  if (brandPanelLeft) brandPanelLeft.style.transform = "translateX(0)";
+  if (brandPanelRight) brandPanelRight.style.transform = "translateX(0)";
 
   const fillAnim = brandFillSurface.animate(
     [
-      { opacity: 0, clipPath: "circle(4% at 50% 50%)" },
-      { opacity: 1, clipPath: "circle(38% at 50% 50%)", offset: 0.56 },
-      { opacity: 1, clipPath: "circle(145% at 50% 50%)", offset: 1 },
+      { opacity: 0, clipPath: "circle(3% at 50% 50%)", offset: 0 },
+      { opacity: 0.42, clipPath: "circle(18% at 50% 50%)", offset: 0.28 },
+      { opacity: 1, clipPath: "circle(56% at 50% 50%)", offset: 0.64 },
+      { opacity: 1, clipPath: "circle(200% at 50% 50%)", offset: 1 },
     ],
     {
       duration: TIMING.expansion,
-      easing: EASE_EXPANSION,
+      easing: "cubic-bezier(0.44, 0, 0.22, 1)",
       fill: "forwards",
     }
   );
   await whenAnimDone(fillAnim);
 
-  // Micro pause with fully red field.
-  await wait(TIMING.redHold);
+  // Lock out the underlying preloader while the white transition layer is
+  // still fully opaque, so no intermediate frame can leak underneath it.
+  if (preloader) {
+    preloader.style.opacity = "0";
+    preloader.style.visibility = "hidden";
+    preloader.style.pointerEvents = "none";
+  }
 
-  brandPanels.style.opacity = "1";
-  const openLeft = brandPanelLeft.animate(
-    [{ transform: "translateX(0)" }, { transform: "translateX(-101%)" }],
-    { duration: TIMING.opening + TIMING.openingSkew, easing: EASE_OPENING, fill: "forwards" }
+  await wait(TIMING.whiteHold);
+  const settle = brandTransition.animate(
+    [
+      { opacity: 1, offset: 0 },
+      { opacity: 0.992, offset: 0.45 },
+      { opacity: 0, offset: 1 },
+    ],
+    {
+      duration: TIMING.whiteSettle,
+      easing: "cubic-bezier(0.22, 0.82, 0.2, 1)",
+      fill: "forwards",
+    }
   );
-  const openRight = brandPanelRight.animate(
-    [{ transform: "translateX(0)" }, { transform: "translateX(101%)" }],
-    { duration: TIMING.opening - TIMING.openingSkew, delay: 24, easing: EASE_OPENING, fill: "forwards" }
-  );
-  await Promise.all([whenAnimDone(openLeft), whenAnimDone(openRight)]);
-
-  await wait(70);
+  await whenAnimDone(settle);
   brandTransition.classList.remove("is-active");
+  brandTransition.style.opacity = "";
 }
 
 async function completePreloader() {
@@ -310,8 +293,17 @@ async function completePreloader() {
   if (preloader) {
     preloader.classList.add("is-done");
     preloader.setAttribute("aria-hidden", "true");
+    preloader.style.opacity = "";
+    preloader.style.visibility = "";
+    preloader.style.pointerEvents = "";
   }
   body.classList.remove("preloading");
+
+  // Reveal landing only after the transition layer is fully out of the stack.
+  body.classList.add("post-intro", "site-revealed");
+
+  const hero = document.getElementById("inicio");
+  if (hero) hero.classList.add("is-visible");
 
   if (nav) {
     nav.classList.remove("floating-nav--intro");
@@ -319,24 +311,18 @@ async function completePreloader() {
     nav.setAttribute("aria-hidden", "false");
   }
 
-  await wait(TIMING.landingRevealLag);
-  body.classList.add("post-intro", "site-revealed");
-
-  const hero = document.getElementById("inicio");
-  if (hero) hero.classList.add("is-visible");
-
+  await nextFrame();
+  await nextFrame();
   handleScrollNavState();
 }
 
 async function runReducedMotionIntro() {
-  if (guides) guides.style.opacity = "0";
   if (strokeLayer) strokeLayer.style.opacity = "0";
   if (fillLayer) fillLayer.style.opacity = "1";
-  if (gridPaper) gridPaper.classList.add("is-soft");
-  await wait(160);
+  await wait(scalePreloaderTime(160));
   if (preloader) {
     const fade = preloader.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 380,
+      duration: scalePreloaderTime(380),
       easing: "cubic-bezier(0.25, 0.1, 0.25, 1)",
       fill: "forwards",
     });
@@ -552,11 +538,11 @@ function setupMobileMenu() {
   refreshIntentDot();
 }
 
-window.addEventListener("load", () => {
-  runPreloader();
-  setupRevealObserver();
+window.addEventListener("load", async () => {
   setupMobileMenu();
   handleScrollNavState();
+  await runPreloader();
+  setupRevealObserver();
 });
 
 window.addEventListener("scroll", handleScrollNavState, { passive: true });

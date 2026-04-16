@@ -2,7 +2,7 @@
   --bg: #fafaff;
   --ink: #0f0f12;
   --muted: #61616d;
-  --accent: #b11226;
+  --accent: #EC0000;
   --line: #e6e6ee;
   --radius: 18px;
   --content: 1280px;
@@ -30,13 +30,14 @@ body.preloading {
   overflow: hidden;
 }
 
-/* Transición final: superficie roja expandida + apertura de paneles */
+/* Transición final: expansión blanca sobre campo rojo */
 .brand-transition {
   position: fixed;
   inset: 0;
   z-index: 2600;
   pointer-events: none;
   visibility: hidden;
+  background: transparent;
 }
 
 .brand-transition.is-active {
@@ -46,20 +47,17 @@ body.preloading {
 .brand-fill-surface {
   position: absolute;
   inset: 0;
-  background: #ec0000;
+  background: #FFFFFF;
   opacity: 0;
+  clip-path: circle(0% at 50% 50%);
 }
 
 .brand-panels {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  opacity: 0;
+  display: none;
 }
 
 .brand-panel {
-  background: #ec0000;
+  background: #EC0000;
   transform: translateX(0);
 }
 
@@ -82,30 +80,13 @@ img {
   z-index: 2000;
   display: grid;
   place-items: center;
-  background: var(--bg);
+  background: #EC0000;
   /* Sin fade-out genérico: el overlay se retira al mover el SVG al header */
 }
 
 #preloader.is-done {
   pointer-events: none;
   visibility: hidden;
-}
-
-.grid-paper {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0;
-  animation: gridIn 0.55s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-  transition: opacity 0.45s ease;
-}
-
-.grid-paper.is-soft {
-  opacity: 0.22;
 }
 
 .preloader-stage {
@@ -125,24 +106,19 @@ img {
   transform-origin: 50% 50%;
 }
 
+/* Preloader only: make the imagotype more present, without affecting layout. */
+.preloader-stage .brand-mark-svg {
+  transform: scale(1.33);
+}
+
 .brand-mark-svg--nav {
   width: 28px;
   height: 28px;
 }
 
-/* En header solo el símbolo relleno; capas de trazo y guías ocultas */
-.brand-mark-svg--nav .construction-guides,
+/* En header solo el símbolo relleno; la capa de trazo permanece oculta */
 .brand-mark-svg--nav .stroke-layer {
   display: none;
-}
-
-.construction-guides {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.construction-guides.is-visible {
-  opacity: 0.38;
 }
 
 .stroke-layer .draw-path {
@@ -293,7 +269,7 @@ img {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ec0000;
+  background: #EC0000;
   box-shadow: 0 0 0 4px rgba(236, 0, 0, 0.06);
   opacity: 0;
   transform: translate3d(0, 0, 0) scale(0.86);
@@ -615,7 +591,7 @@ body.site-revealed .hero.is-visible .hero-brand-mark {
   grid-column: span 5;
   background:
     linear-gradient(45deg, rgba(18, 18, 22, 0.8), rgba(18, 18, 22, 0.4)),
-    linear-gradient(155deg, #1d1d22, #b11226);
+    linear-gradient(155deg, #1d1d22, #EC0000);
 }
 
 .mood-2 {
@@ -724,15 +700,6 @@ body.site-revealed .site-footer {
 
 .site-footer p {
   margin: 0.2rem 0;
-}
-
-@keyframes gridIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 @media (max-width: 900px) {
